@@ -1,0 +1,194 @@
+body {
+  --paragraph-indent: 1.25rem;
+  font-family: "Roboto","Helvetica Neue",Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: .05px;
+  margin: 1em auto;
+  padding: 0 .6em;
+  color: #222222;
+  line-height: 1.4;
+  max-width: 38em;
+  margin-top: 70px;
+  margin-bottom: 70px;
+}
+
+h1 {
+  font-size: 1.8em;
+  font-weight: 600;
+}
+
+h2 {
+  font-size: 1.4em;
+  font-weight: 550;
+  margin-block-end: 0.6em;
+}
+
+h3 {
+  font-size: 1.1em;
+  font-weight: 500;
+  margin-block-start: 1em;
+  margin-block-end: 0.6em;
+}
+
+p {
+  margin-block-start: 0.6em;
+  margin-block-end: 0.6em;
+  text-indent: 0em;
+}
+
+b {
+  font-weight: 500;
+}
+
+ul {
+  padding-left: 1.2em;
+}
+
+li {
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+figcaption {
+  font-size: 9pt;
+  font-style: italic;
+  text-align: center;
+}
+
+table {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+th,td {
+    text-align: center;
+    padding: 0 10px;
+}
+
+sup,sub {
+  line-height: 0;
+  font-size: 75%;
+}
+
+blockquote {
+  border-left: 4px solid #ccc;
+  margin: 1em 0;
+  padding: 0 1.5em;
+}
+
+.recitation {
+  font-style: italic;
+  margin-inline-start: var(--paragraph-indent);
+}
+
+main > p:not(#today):not(.source):not(.collect-source),
+#collect > p {
+  margin-inline-start: var(--paragraph-indent);
+}
+
+.hymns {
+  font-style: italic;
+  list-style: none;
+  padding: 0;
+  margin-inline-start: var(--paragraph-indent);
+}
+
+.hymns li {
+  margin-block: 0;
+}
+
+.reading-line {
+  display: block;
+  margin-block: 0.25em;
+}
+
+main > p.source {
+  text-align: right;
+  margin-inline-start: 0;
+}
+
+#today {
+  font-size: 1rem;
+  font-style: italic;
+}
+
+.reference {
+  font-weight: 400;
+  font-style: italic;
+  color: #555;
+}
+
+.collect-subtitle {
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.collect-source {
+  font-style: italic;
+}
+
+.title-art {
+  max-width: 32rem;
+  margin: 1.25rem 0;
+}
+
+.title-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.title-art figcaption {
+  font-size: 0.875rem;
+  text-align: left;
+  font-style: normal;
+  margin-top: 0.5rem;
+}
+
+.title-art a {
+  color: inherit;
+  font-style: italic;
+}
+
+.scripture-reference {
+  display: block;
+  font-size: 0.875rem;
+  text-align: right;
+  color: inherit;
+  margin-top: 0.35em;
+}
+
+.source {
+  font-size: 0.875rem;
+}
+
+.prayer-reference {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+.translation-note {
+  margin-top: 2rem;
+  color: #555;
+  text-align: left;
+  line-height: 1.5;
+}
+
+.translation-note p {
+  margin: 0;
+}
+
+.translation-note p + p {
+  margin-top: 0.5rem;
+}
+
+.source a {
+  color: #555;
+}
+
+@media (max-width: 480px) {
+  body {
+    --paragraph-indent: 0.75rem;
+  }
+}
