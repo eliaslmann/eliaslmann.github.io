@@ -40,17 +40,9 @@ const collects = [
 
 const readings = document.getElementById("readings");
 const collect = document.getElementById("collect");
-const dayPicker = document.getElementById("reading-day");
 const previousDay = document.getElementById("previous-day");
 const nextDay = document.getElementById("next-day");
 let selectedDay;
-
-for (let day = 1; day <= dailyReadings.length; day++) {
-  const option = document.createElement("option");
-  option.value = day;
-  option.textContent = `December ${day}`;
-  dayPicker.append(option);
-}
 
 function updateDevotional() {
   const now = new Date();
@@ -75,7 +67,6 @@ function updateDevotional() {
   document.getElementById("collect-title").textContent = `${weeks[week]} Sunday of Advent`;
   document.getElementById("collect-text").textContent = collects[week];
   document.getElementById("today").textContent = `December ${day}, 2026`;
-  dayPicker.value = day;
   previousDay.disabled = day === 1;
   nextDay.disabled = day === dailyReadings.length;
   renderedReadingDay = day;
@@ -86,7 +77,6 @@ function showDay(day) {
   updateDevotional();
 }
 
-dayPicker.addEventListener("change", () => showDay(Number(dayPicker.value)));
 previousDay.addEventListener("click", () => showDay(renderedReadingDay - 1));
 nextDay.addEventListener("click", () => showDay(renderedReadingDay + 1));
 

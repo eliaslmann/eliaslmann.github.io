@@ -107,6 +107,42 @@ main > p.source {
   margin-inline-start: 0;
 }
 
+#day-navigation:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#day-navigation button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+#day-navigation #previous-day {
+  min-width: 1em;
+  text-align: left;
+}
+
+#next-day {
+  text-align: left;
+}
+
+#day-navigation button:hover:not(:disabled) {
+  background: rgb(127 127 127 / 12%);
+  border-radius: 0.25rem;
+}
+
+#day-navigation button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
 #today {
   font-size: 1rem;
   font-style: italic;
