@@ -228,3 +228,12 @@ main > p.source {
     --paragraph-indent: 0.75rem;
   }
 }
+
+.devotional-notice {
+  margin-block: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+
+.devotional-notice a {
+  color: inherit;
+}
