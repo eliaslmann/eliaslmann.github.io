@@ -38,47 +38,64 @@ const collects = [
   "Stir up your power, O Lord, and with great might come among us; and as we are sorely hindered by our sins from running the race that is set before us, let your bountiful grace and mercy speedily help and deliver us; through Jesus Christ our Lord, to whom, with you and the Holy Spirit, be honor and glory, now and for ever. Amen."
 ];
 
-function updateDevotional() {
-  const now = new Date();
-  const day = now.getDate();
-  const inSeason = now.getFullYear() === 2026 && now.getMonth() === 11 && day <= 24;
-  const readings = document.getElementById("readings");
-  const collect = document.getElementById("collect");
+const readings = document.getElementById("readings");
+const collect = document.getElementById("collect");
+const dayPicker = document.getElementById("reading-day");
+const previousDay = document.getElementById("previous-day");
+const nextDay = document.getElementById("next-day");
+let selectedDay;
 
-  collect.hidden = !inSeason;
-  readings.hidden = !inSeason;
-  const readingDay = inSeason ? day : null;
-  if (readingDay !== renderedReadingDay) {
-    readings.replaceChildren();
-    if (inSeason) {
-      const references = dailyReadings[day - 1];
-      const link = document.createElement("a");
-      for (const reference of references) {
-        const line = document.createElement("span");
-        line.className = "reading-line";
-        line.textContent = reference;
-        link.append(line);
-      }
-      const query = references.join("; ").replaceAll("–", "-");
-      link.href = `https://www.biblegateway.com/passage/?search=${encodeURIComponent(query)}&version=ESV`;
-      readings.append(link);
-    }
-    renderedReadingDay = readingDay;
-  }
-
-  if (inSeason) {
-    const week = day < 6 ? 0 : day < 13 ? 1 : day < 20 ? 2 : 3;
-    document.getElementById("collect-title").textContent = `${weeks[week]} Sunday of Advent`;
-    document.getElementById("collect-text").textContent = collects[week];
-    document.getElementById("today").textContent = `December ${day}, 2026`;
-  } else {
-    document.getElementById("collect-title").textContent = "";
-    document.getElementById("today").textContent = "Daily readings and collects are appointed for December 1–24, 2026.";
-  }
+for (let day = 1; day <= dailyReadings.length; day++) {
+  const option = document.createElement("option");
+  option.value = day;
+  option.textContent = `December ${day}`;
+  dayPicker.append(option);
 }
 
+function updateDevotional() {
+  const now = new Date();
+  const today = now.getDate();
+  const inSeason = now.getFullYear() === 2026 && now.getMonth() === 11 && today <= dailyReadings.length;
+  const day = selectedDay ?? (inSeason ? today : 1);
+  if (day === renderedReadingDay) return;
+
+  const references = dailyReadings[day - 1];
+  const link = document.createElement("a");
+  for (const reference of references) {
+    const line = document.createElement("span");
+    line.className = "reading-line";
+    line.textContent = reference;
+    link.append(line);
+  }
+  const query = references.join("; ").replaceAll("–", "-");
+  link.href = `https://www.biblegateway.com/passage/?search=${encodeURIComponent(query)}&version=ESV`;
+  readings.replaceChildren(link);
+
+  const week = day < 6 ? 0 : day < 13 ? 1 : day < 20 ? 2 : 3;
+  document.getElementById("collect-title").textContent = `${weeks[week]} Sunday of Advent`;
+  document.getElementById("collect-text").textContent = collects[week];
+  document.getElementById("today").textContent = `December ${day}, 2026`;
+  dayPicker.value = day;
+  previousDay.disabled = day === 1;
+  nextDay.disabled = day === dailyReadings.length;
+  renderedReadingDay = day;
+}
+
+function showDay(day) {
+  selectedDay = day;
+  updateDevotional();
+}
+
+dayPicker.addEventListener("change", () => showDay(Number(dayPicker.value)));
+previousDay.addEventListener("click", () => showDay(renderedReadingDay - 1));
+nextDay.addEventListener("click", () => showDay(renderedReadingDay + 1));
+
 updateDevotional();
-// Keep the day current when the page stays open overnight or returns from sleep.
+readings.hidden = false;
+collect.hidden = false;
+document.getElementById("day-navigation").hidden = false;
+
+// Keep the default day current until the reader chooses a day.
 setInterval(updateDevotional, 30_000);
 document.addEventListener("visibilitychange", updateDevotional);
 window.addEventListener("focus", updateDevotional);
