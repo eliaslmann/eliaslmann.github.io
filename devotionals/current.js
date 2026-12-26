@@ -2,6 +2,7 @@
   const entries = [
     { starts: 20261201, path: "/devotionals/advent-2026/" },
     { starts: 20261225, path: "/devotionals/christmas-day/" },
+    { starts: 20261226, path: "/devotionals/incarnation-2026/" },
   ];
 
   function update() {
